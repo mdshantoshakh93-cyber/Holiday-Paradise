@@ -484,11 +484,17 @@ function calcModal() {
   $("mpax").textContent = bn(mpax);
 }
 
+function setMenuOpen(open) {
+  $("burger").classList.toggle("x", open);
+  $("menu").classList.toggle("on", open);
+  $("nav").classList.toggle("menu-open", open);
+  $("burger").setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
 function openBookingModal(k) {
   if ($("menu").classList.contains("on")) {
-    $("burger").classList.remove("x");
-    $("menu").classList.remove("on");
-    $("burger").setAttribute("aria-expanded", "false");
+    setMenuOpen(false);
   }
   $("mpkg").value = String(k ?? 0);
   if ($("qdate").value && !$("mdate").value) $("mdate").value = $("qdate").value;
@@ -650,15 +656,11 @@ $("cf").onsubmit = e => {
 
 /* ============ 10. Navigation, Scroll Reveals, Animated Counters & Router ============ */
 $("burger").onclick = () => {
-  const open = $("burger").classList.toggle("x");
-  $("menu").classList.toggle("on", open);
-  $("burger").setAttribute("aria-expanded", open ? "true" : "false");
+  setMenuOpen(!$("menu").classList.contains("on"));
 };
 $("menu").onclick = e => {
   if (e.target.tagName === "A" || e.target.tagName === "BUTTON") {
-    $("burger").classList.remove("x");
-    $("menu").classList.remove("on");
-    $("burger").setAttribute("aria-expanded", "false");
+    setMenuOpen(false);
   }
 };
 
