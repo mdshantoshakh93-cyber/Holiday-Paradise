@@ -176,13 +176,17 @@ $("grid").innerHTML = PK.map((p, k) => `
   <article class="card rv" data-c="${p.c}">
     <div class="card-glare" aria-hidden="true"></div>
     <button class="ph" type="button" data-poster="${p.i}" aria-label="${p.t} পোস্টার বড় করে দেখুন">
-      <img loading="lazy" src="${POSTERS[p.i]}" alt="${p.t}">
-      <span class="card-ribbon">${p.tag}</span>
-      <span class="dur">${p.d}</span>
-      <span class="zoom-pill"><svg class="i" style="width:14px;height:14px"><use href="#zoom"/></svg>পোস্টার দেখুন</span>
+      <img loading="lazy" decoding="async" src="${POSTERS[p.i]}" alt="${p.t}">
+      <span class="zoom-pill"><svg class="i" style="width:14px;height:14px"><use href="#zoom"/></svg>বড় করে দেখুন</span>
     </button>
     <div class="cb">
-      <span class="cb-cat">${p.c}</span>
+      <div class="cb-top">
+        <span class="cb-cat">${p.c}</span>
+        <div class="cb-badges">
+          <span class="cb-tag">${p.tag}</span>
+          <span class="cb-dur">${p.d}</span>
+        </div>
+      </div>
       <h3>${p.t}</h3>
       <div class="inc">${p.x.map(x => `<span>${x}</span>`).join("")}</div>
       <div class="buy">
@@ -413,7 +417,7 @@ document.addEventListener("click", e => {
   const po = e.target.closest("[data-poster]");
   if (po) {
     if (itinDlg.open) itinDlg.close();
-    openLB(`<img src="${POSTERS[po.dataset.poster]}" alt="প্যাকেজ পোস্টার" style="width:min(90vw,720px)">`);
+    openLB(`<img src="${POSTERS[po.dataset.poster]}" alt="প্যাকেজ পোস্টার">`);
     return;
   }
   const gal = e.target.closest("[data-gal]");
